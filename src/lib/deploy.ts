@@ -5,8 +5,15 @@ export const DEPLOY_URL_CN = `https://console.cloud.tencent.com/edgeone/pages/ne
 
 export const DEPLOY_URL_INTL = `https://edgeone.ai/pages/new?from=github&template=${GITHUB_REPO_URL}&integrations=postgres`;
 
+const CN_HOST_RE = /^(?:[a-z0-9_-]+\.)+tpl\.edgeone\.link$/i;
+
 export function isCnHost(host: string): boolean {
-  return host.toLowerCase().includes(".cool");
+  const hostname = host
+    .split(",")[0]
+    .trim()
+    .replace(/:\d+$/, "")
+    .replace(/\.$/, "");
+  return CN_HOST_RE.test(hostname);
 }
 
 export function getDeployUrl(cn: boolean): string {
